@@ -1,11 +1,14 @@
 {
   "name": "@arielsakin/pi-fork-off",
-  "version": "0.1.0",
-  "description": "Fork one point in a Pi session into several labeled branches, ready to explore in parallel",
+  "version": "1.0.0",
+  "description": "Fork one point in a pi session into several labeled branches, ready to explore in parallel",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Ariel Sakin",
   "private": false,
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -37,7 +40,7 @@
     "@earendil-works/pi-coding-agent": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "0.84.2",
+    "@earendil-works/pi-coding-agent": "^1.0.2",
     "@types/node": "26.5.0",
     "typescript": "7.0.2"
   },

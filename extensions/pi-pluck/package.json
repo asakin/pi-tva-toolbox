@@ -1,11 +1,14 @@
 {
   "name": "@arielsakin/pi-pluck",
-  "version": "0.1.0",
-  "description": "Forget the turns that match a regex: one note on the active branch, nothing cloned or deleted, /unpluck restores",
+  "version": "1.0.0",
+  "description": "Forget the turns that match a regex: one note on the active branch, nothing deleted, /unpluck restores",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Ariel Sakin",
   "private": false,
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -37,7 +40,7 @@
     "@earendil-works/pi-coding-agent": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "0.84.2",
+    "@earendil-works/pi-coding-agent": "^1.0.2",
     "@types/node": "26.5.0",
     "typescript": "7.0.2"
   },

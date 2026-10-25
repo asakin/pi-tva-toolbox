@@ -27,19 +27,19 @@ Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the
 
 Numbered branches:
 
-```
+```text
 /fork-off 3
 ```
 
 Named branches:
 
-```
+```text
 /fork-off redis-cache in-memory no-cache
 ```
 
 Each branch is labeled with the time it was made, so a set is easy to spot in `/tree`:
 
-```
+```text
 🔀 14:22:07 redis-cache
 🔀 14:22:07 in-memory
 🔀 14:22:07 no-cache

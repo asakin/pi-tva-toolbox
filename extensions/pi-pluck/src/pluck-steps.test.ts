@@ -193,20 +193,67 @@ describe("planForgetfulRewrite", () => {
 		});
 	});
 
-	test("does not match tool results", () => {
-		const u = msg("u1", null, "user", "ask");
-		const a = msg("a1", "u1", "assistant", [
+	test("matches tool results and assistant thinking blocks", () => {
+		const u1 = msg("u1", null, "user", "keep");
+		const a1 = msg("a1", "u1", "assistant", [{ type: "text", text: "ok" }]);
+		const u2 = msg("u2", "a1", "user", "ask");
+		const a2 = msg("a2", "u2", "assistant", [
 			{ type: "text", text: "calling" },
 			{ type: "toolCall", name: "read", arguments: { path: "x" } },
 		]);
-		const tr = msg("tr1", "a1", "toolResult", "secret-banana-payload");
-		const turns: Turn[] = [[u, a, tr]];
-		const plan = planForgetfulRewrite(turns, /banana/i, "banana");
-		assert.deepStrictEqual(plan, {
+		const tr2 = msg("tr1", "a2", "toolResult", "secret-banana-payload");
+		const u3 = msg("u3", "tr1", "user", "think");
+		const a3 = msg("a3", "u3", "assistant", [
+			{ type: "thinking", thinking: "pondering mango internally" },
+		]);
+		const turns: Turn[] = [[u1, a1], [u2, a2, tr2], [u3, a3]];
+
+		const toolPlan = planForgetfulRewrite(turns, /banana/i, "banana");
+		assert.strictEqual(toolPlan.ok, true);
+		if (toolPlan.ok) {
+			assert.strictEqual(toolPlan.skippedCount, 1);
+			assert.deepStrictEqual(
+				buildForgottenTurns(turns, toolPlan).map((f) => f.entryId),
+				["u2"],
+			);
+		}
+
+		const thinkPlan = planForgetfulRewrite(turns, /mango/i, "mango");
+		assert.strictEqual(thinkPlan.ok, true);
+		if (thinkPlan.ok) {
+			assert.strictEqual(thinkPlan.skippedCount, 1);
+			assert.deepStrictEqual(
+				buildForgottenTurns(turns, thinkPlan).map((f) => f.entryId),
+				["u3"],
+			);
+		}
+	});
+
+	test("skips turns already in alreadyForgotten and counts only active user turns", () => {
+		const branch = sampleBranch();
+		const turns = turnsFromBranch(branch);
+		const u2Ts = (branch[2] as { message: { timestamp: number } }).message.timestamp;
+
+		// With u2 already forgotten, /pluck banana finds no active match.
+		const repeat = planForgetfulRewrite(turns, /banana/i, "banana", new Set([u2Ts]));
+		assert.deepStrictEqual(repeat, {
 			ok: false,
 			reason: "no_match",
 			regexStr: "banana",
 		});
+
+		// Plucking a different turn ("continue") counts only the 2 remaining active turns.
+		const next = planForgetfulRewrite(turns, /continue/i, "continue", new Set([u2Ts]));
+		assert.strictEqual(next.ok, true);
+		if (next.ok) {
+			assert.strictEqual(next.originalTurnCount, 2);
+			assert.strictEqual(next.skippedCount, 1);
+			assert.strictEqual(next.keptTurnCount, 1);
+			assert.deepStrictEqual(
+				buildForgottenTurns(turns, next).map((f) => f.entryId),
+				["u3"],
+			);
+		}
 	});
 
 	test("rejects patterns that match every turn (accidental catch-all)", () => {
@@ -296,17 +343,24 @@ describe("buildConfirmMessage", () => {
 		assert.match(message, /Nothing is deleted/);
 	});
 
-	test("warns when the session head matched and was kept", () => {
-		const message = buildConfirmMessage(
-			okPlan({
-				rootProtected: true,
-				skippedCount: 1,
-				forgottenPreviews: ["talk about banana"],
-				keptTurnCount: 1,
-			}),
-		);
+	test("warns when the session head matched and was kept (even with a leading preamble turn)", () => {
+		const model = {
+			type: "model_change",
+			id: "m1",
+			parentId: null,
+			timestamp: "2026-01-01T00:00:00.000Z",
+			provider: "test",
+			modelId: "test-model",
+		} as SessionEntry;
+		const turns = turnsFromBranch([model, ...sampleBranch()]);
+		const plan = planForgetfulRewrite(turns, /hello|banana/i, "hello|banana");
+		assert.strictEqual(plan.ok, true);
+		if (!plan.ok) return;
+		assert.strictEqual(plan.originalTurnCount, 3);
+		assert.strictEqual(plan.keptTurnCount, 1);
+		const message = buildConfirmMessage(plan);
 		assert.match(message, /session head|first user|prompt/i);
-		assert.match(message, /kept|Keeping/i);
+		assert.match(message, /Keeping: hello/);
 		assert.match(message, /Turns to forget:/i);
 		assert.match(message, /talk about banana/);
 		assert.doesNotMatch(message, /first assistant reply/i);

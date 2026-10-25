@@ -2,7 +2,7 @@ import type {
 	ExtensionAPI,
 	ExtensionCommandContext,
 } from "@earendil-works/pi-coding-agent";
-import { invalidate, registerHooks } from "./hooks.ts";
+import { forgottenFor, invalidate, registerHooks } from "./hooks.ts";
 import { listOverlayNotes, PLUCK_CUSTOM_TYPE } from "./notes.ts";
 import {
 	buildCancelNote,
@@ -85,7 +85,12 @@ export default function (pi: ExtensionAPI) {
 				return;
 			}
 
-			const plan = planForgetfulRewrite(turns, regex, regexStr);
+			const plan = planForgetfulRewrite(
+				turns,
+				regex,
+				regexStr,
+				forgottenFor(ctx),
+			);
 
 			if (!plan.ok) {
 				if (plan.reason === "no_match") {

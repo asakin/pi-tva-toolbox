@@ -65,23 +65,23 @@ export function buildConfirmMessage(
 function headUserPreview(
 	plan: Extract<PluckPlan, { ok: true }>,
 ): string | null {
-	const head = plan.keptTurns[0];
-	if (!head) return null;
-	for (const entry of head) {
-		if (entry.type === "message" && entry.message.role === "user") {
-			const content = entry.message.content;
-			const text =
-				typeof content === "string"
-					? content
-					: Array.isArray(content)
+	for (const turn of plan.keptTurns) {
+		for (const entry of turn) {
+			if (entry.type === "message" && entry.message.role === "user") {
+				const content = entry.message.content;
+				const text =
+					typeof content === "string"
 						? content
-								.map((b) => (b?.type === "text" ? b.text : ""))
-								.filter((blockText) => blockText.length > 0)
-								.join("\n")
-						: "";
-			const oneLine = text.replace(/\s+/g, " ").trim();
-			if (!oneLine) return null;
-			return oneLine.length > 72 ? `${oneLine.slice(0, 71)}…` : oneLine;
+						: Array.isArray(content)
+							? content
+									.map((b) => (b?.type === "text" ? b.text : ""))
+									.filter((blockText) => blockText.length > 0)
+									.join("\n")
+							: "";
+				const oneLine = text.replace(/\s+/g, " ").trim();
+				if (!oneLine) return null;
+				return oneLine.length > 72 ? `${oneLine.slice(0, 71)}…` : oneLine;
+			}
 		}
 	}
 	return null;

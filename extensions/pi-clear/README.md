@@ -21,7 +21,7 @@ Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the
 
 ## Usage
 
-```
+```text
 /clear
 ```
 

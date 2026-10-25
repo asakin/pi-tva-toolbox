@@ -22,7 +22,7 @@ Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the
 
 ## Usage
 
-```
+```text
 /pluck commit
 /pluck banana
 /unpluck
@@ -39,11 +39,12 @@ turns before each model call and before compaction; `/unpluck` appends a cancel 
 Nothing in the file changes, and a pi without the extension loaded shows the whole
 conversation.
 
-- Match text: user text, assistant text, tool call name and arguments. Tool results
-  are never searched.
+- Match text: user text, assistant text and thinking blocks, tool call name and
+  arguments, and tool result text.
 - Matching is **turn-granular**: if any searchable entry in a turn matches, the whole
   turn is forgotten (including a user prompt that did not match). A turn is one user
-  message plus everything until the next user message.
+  message plus everything until the next user message. Turns already forgotten by an
+  active pluck on the branch are skipped.
 - The first user prompt of the session is never dropped. If it matches, it is kept and
   only later matching turns are forgotten.
 - Catch-all patterns are rejected when every **user-led** turn matches (preamble alone

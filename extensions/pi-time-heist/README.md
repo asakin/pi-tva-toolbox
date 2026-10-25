@@ -29,7 +29,7 @@ Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the
 Fork as you normally would (`/fork` or `/clone`, or your bound key) and pick the
 message to fork from. Instead of forking immediately, a directory picker appears:
 
-```
+```text
 Fork into: ~/projects
   [ fork here ]
   ~/
@@ -41,14 +41,14 @@ Fork into: ~/projects
 Navigate and choose `[ fork here ]`. Picking the directory you are already in hands
 the fork back to pi, which forks natively. Picking another directory records it:
 
-```
+```text
 Target: ~/projects/other-repo. Run /heist to fork there.
 ```
 
 Run `/heist` and you land in a new session in that directory, carrying the branch up
 to the message you forked from:
 
-```
+```text
 Forked into ~/projects/other-repo
 ```
 

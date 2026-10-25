@@ -1,4 +1,5 @@
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
+import type { ForgottenSet } from "./notes.ts";
 import type { Turn } from "./pluck-steps.ts";
 
 export type PluckPlan =
@@ -57,14 +58,14 @@ function contentToText(content: unknown): string {
 
 /**
  * Text we are allowed to match against for one entry.
- * User text, assistant text, tool name + args — never tool result payloads.
+ * User text, assistant text + thinking + tool-call name/args, and tool result text.
  */
 function entryMatchText(entry: SessionEntry): string {
 	if (entry.type !== "message") return "";
 	const msg = entry.message;
-	// Tool results never match; only user/assistant text and tool-call name + args do.
-	if (msg.role === "toolResult") return "";
-	if (msg.role === "user") return contentToText(msg.content);
+	if (msg.role === "user" || msg.role === "toolResult") {
+		return contentToText(msg.content);
+	}
 	if (msg.role === "assistant") {
 		const parts: string[] = [];
 		const content = Array.isArray(msg.content) ? msg.content : [];
@@ -73,10 +74,14 @@ function entryMatchText(entry: SessionEntry): string {
 			const b = block as {
 				type?: string;
 				text?: string;
+				thinking?: string;
 				name?: string;
 				arguments?: unknown;
 			};
 			if (b.type === "text" && typeof b.text === "string") parts.push(b.text);
+			if (b.type === "thinking" && typeof b.thinking === "string") {
+				parts.push(b.thinking);
+			}
 			if (b.type === "toolCall") {
 				if (typeof b.name === "string") parts.push(b.name);
 				try {
@@ -113,19 +118,41 @@ function findFirstUserId(turns: Turn[]): string | null {
 	return null;
 }
 
+function isUserTurn(turn: Turn): boolean {
+	return turn.some(
+		(entry) => entry.type === "message" && entry.message.role === "user",
+	);
+}
+
+function isTurnAlreadyForgotten(
+	turn: Turn,
+	alreadyForgotten?: ForgottenSet,
+): boolean {
+	if (!alreadyForgotten || alreadyForgotten.size === 0) return false;
+	for (const entry of turn) {
+		if (entry.type === "message" && entry.message.role === "user") {
+			const ts = entry.message.timestamp;
+			return typeof ts === "number" && alreadyForgotten.has(ts);
+		}
+	}
+	return false;
+}
+
 /**
  * Decide which turns the overlay forgets. Pure; no session writes.
  *
+ * - Turns already in `alreadyForgotten` are ignored (neither re-matched nor re-counted).
  * - Turns that match are forgotten whole; turns that do not are kept.
  * - The first user turn is always kept (rootProtected), so the model still sees the
  *   opening prompt; only later matching turns are forgotten.
- * - Refuses when every turn (or every user turn) matches, when nothing would be
+ * - Refuses when every turn (or every active user turn) matches, when nothing would be
  *   forgotten, or when the first turn would be forgotten.
  */
 export function planForgetfulRewrite(
 	turns: Turn[],
 	regex: RegExp,
 	regexStr: string,
+	alreadyForgotten?: ForgottenSet,
 ): PluckPlan {
 	const firstUserId = findFirstUserId(turns);
 
@@ -135,6 +162,11 @@ export function planForgetfulRewrite(
 	let rootProtected = false;
 
 	for (const turn of turns) {
+		if (isTurnAlreadyForgotten(turn, alreadyForgotten)) {
+			keptTurns.push(turn);
+			continue;
+		}
+
 		if (!turnMatches(turn, regex)) {
 			keptTurns.push(turn);
 			continue;
@@ -161,17 +193,14 @@ export function planForgetfulRewrite(
 	}
 
 	// Preamble turns (model_change, etc.) have no matchable text, so also refuse when
-	// every user-led turn matched. Checked before the skippedCount === 0 exit so a
+	// every active user-led turn matched. Checked before the skippedCount === 0 exit so a
 	// sole matching head is catches_all, not not_useful.
-	const userTurns = turns.filter((turn) =>
-		turn.some(
-			(entry) =>
-				entry.type === "message" && entry.message.role === "user",
-		),
+	const activeUserTurns = turns.filter(
+		(turn) => isUserTurn(turn) && !isTurnAlreadyForgotten(turn, alreadyForgotten),
 	);
 	if (
-		userTurns.length > 0 &&
-		userTurns.every((turn) => turnMatches(turn, regex))
+		activeUserTurns.length > 0 &&
+		activeUserTurns.every((turn) => turnMatches(turn, regex))
 	) {
 		return { ok: false, reason: "catches_all", regexStr };
 	}
@@ -188,16 +217,21 @@ export function planForgetfulRewrite(
 		return { ok: false, reason: "not_useful", regexStr };
 	}
 
-	// "Keeps N" in the confirm copy counts turns after the protected head.
-	let keptTurnCount = keptTurns.length;
-	if (rootProtected) keptTurnCount = Math.max(0, keptTurnCount - 1);
+	const originalTurnCount =
+		activeUserTurns.length > 0 ? activeUserTurns.length : turns.length;
+
+	// "Keeps N" in the confirm copy counts active user turns after the protected head.
+	const keptTurnCount = Math.max(
+		0,
+		originalTurnCount - skippedCount - (rootProtected ? 1 : 0),
+	);
 
 	return {
 		ok: true,
 		regexStr,
 		keptTurns,
 		skippedCount,
-		originalTurnCount: turns.length,
+		originalTurnCount,
 		keptTurnCount,
 		rootProtected,
 		forgottenPreviews,

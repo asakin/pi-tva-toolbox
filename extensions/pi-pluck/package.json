@@ -1,5 +1,5 @@
 {
-  "name": "@arielsakin/pi-pluck",
+  "name": "pi-pluck",
   "version": "0.0.0",
   "description": "Forget the turns that match a regex: one note on the active branch, nothing deleted, /unpluck restores",
   "type": "module",

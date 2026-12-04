@@ -24,13 +24,13 @@ Contribute with plain git: fork, branch, open a pull request. Do not rewrite his
 
 ## Layout
 
-- `extensions/<name>/`: one npm workspace per extension, published as `@arielsakin/<name>`. Each keeps `src/index.ts` in its `files` list; the umbrella loads that path.
+- `extensions/<name>/`: one npm workspace per extension, published unscoped as `<name>`. Each keeps `src/index.ts` in its `files` list; the umbrella loads that path.
 - `lib/`: `@arielsakin/pi-tva-lib`, shared internals. Not a pi package. It is a runtime dependency of pi-time-heist and must be published before any extension that depends on it (`publish.yml` orders it first).
-- Root `package.json`: the `pi-tva-toolbox` umbrella. It lists every extension in `dependencies` (exact, lockstep version), `bundleDependencies`, and `pi.extensions` (`node_modules/@arielsakin/<name>/src/index.ts`). The pack test in `scripts/` checks that the tarball contains those files.
+- Root `package.json`: the `pi-tva-toolbox` umbrella. It lists every extension in `dependencies` (exact, lockstep version), `bundleDependencies`, and `pi.extensions` (`node_modules/<name>/src/index.ts`). The pack test in `scripts/` checks that the tarball contains those files.
 
 ## Adding an extension
 
-1. Create `extensions/<name>/` with `package.json` (name `@arielsakin/<name>`, current lockstep version, `files` including `src/index.ts`, a `pi` manifest), `src/index.ts`, `README.md` with an Install block, `LICENSE`, and `NOTICE`.
+1. Create `extensions/<name>/` with `package.json` (name `<name>`, current lockstep version, `files` including `src/index.ts`, a `pi` manifest), `src/index.ts`, `README.md` with an Install block, `LICENSE`, and `NOTICE`.
 2. Add it to the root `dependencies`, `bundleDependencies`, and `pi.extensions`.
 3. Add a row to the extensions table in the root `README.md`. That table must match `extensions/` on disk.
 4. Add a line under `[Unreleased]` in `CHANGELOG.md`.

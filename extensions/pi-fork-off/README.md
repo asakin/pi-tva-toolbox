@@ -5,13 +5,13 @@ Ask several questions from the same point in a [pi](https://pi.dev) conversation
 ## Install
 
 ```bash
-pi install npm:@arielsakin/pi-fork-off
+pi install npm:pi-fork-off
 ```
 
 Try it without installing:
 
 ```bash
-pi -e npm:@arielsakin/pi-fork-off
+pi -e npm:pi-fork-off
 ```
 
 Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the

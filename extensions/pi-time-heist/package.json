@@ -1,5 +1,5 @@
 {
-  "name": "@arielsakin/pi-time-heist",
+  "name": "pi-time-heist",
   "version": "0.0.0",
   "description": "Fork a pi session from any point in its tree into a different working directory",
   "type": "module",

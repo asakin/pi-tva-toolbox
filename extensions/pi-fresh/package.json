@@ -1,5 +1,5 @@
 {
-  "name": "@arielsakin/pi-fresh",
+  "name": "pi-fresh",
   "version": "0.0.0",
   "description": "Start a fresh branch at the root of a pi session (/fresh, /clear), optionally with a branch summary, while keeping the old thread in /tree",
   "type": "module",

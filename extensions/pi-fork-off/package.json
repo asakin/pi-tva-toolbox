@@ -1,5 +1,5 @@
 {
-  "name": "@arielsakin/pi-fork-off",
+  "name": "pi-fork-off",
   "version": "0.0.0",
   "description": "Fork one point in a pi session into several labeled branches, ready to explore in parallel",
   "type": "module",

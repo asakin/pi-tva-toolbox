@@ -35,13 +35,13 @@ The whole toolbox, one package:
 pi install npm:pi-tva-toolbox
 ```
 
-Or any extension on its own — each is published separately under `@arielsakin`:
+Or any extension on its own — each is published separately on npm:
 
 ```bash
-pi install npm:@arielsakin/pi-time-heist
-pi install npm:@arielsakin/pi-fork-off
-pi install npm:@arielsakin/pi-pluck
-pi install npm:@arielsakin/pi-fresh
+pi install npm:pi-time-heist
+pi install npm:pi-fork-off
+pi install npm:pi-pluck
+pi install npm:pi-fresh
 ```
 
 Or straight from git (the toolbox):
@@ -57,7 +57,7 @@ To load only some of the toolbox's extensions, use the object form in your setti
   "packages": [
     {
       "source": "npm:pi-tva-toolbox",
-      "extensions": ["node_modules/@arielsakin/pi-time-heist/src/index.ts"]
+      "extensions": ["node_modules/pi-time-heist/src/index.ts"]
     }
   ]
 }
@@ -68,10 +68,10 @@ To load only some of the toolbox's extensions, use the object form in your setti
 ### Layout
 
 This repo contains four extensions, the umbrella package, and a shared library. Every tool under
-`extensions/` is its own npm workspace and npm package (`@arielsakin/pi-*`), and the
+`extensions/` is its own npm workspace and npm package (`pi-*`), and the
 root `pi-tva-toolbox` is an umbrella that depends on all of them, bundles them
 (`bundleDependencies`), and points `pi.extensions` at
-`node_modules/@arielsakin/<tool>/src/index.ts`. Shared internals live in `lib/`
+`node_modules/<tool>/src/index.ts`. Shared internals live in `lib/`
 (`@arielsakin/pi-tva-lib`, TypeScript source, a plain runtime dependency of
 pi-time-heist).
 

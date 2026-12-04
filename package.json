@@ -26,10 +26,10 @@
   ],
   "pi": {
     "extensions": [
-      "node_modules/@arielsakin/pi-fresh/src/index.ts",
-      "node_modules/@arielsakin/pi-fork-off/src/index.ts",
-      "node_modules/@arielsakin/pi-pluck/src/index.ts",
-      "node_modules/@arielsakin/pi-time-heist/src/index.ts"
+      "node_modules/pi-fresh/src/index.ts",
+      "node_modules/pi-fork-off/src/index.ts",
+      "node_modules/pi-pluck/src/index.ts",
+      "node_modules/pi-time-heist/src/index.ts"
     ]
   },
   "scripts": {
@@ -39,16 +39,16 @@
     "version:set": "node scripts/set-version.mjs"
   },
   "dependencies": {
-    "@arielsakin/pi-fresh": "0.0.0",
-    "@arielsakin/pi-fork-off": "0.0.0",
-    "@arielsakin/pi-pluck": "0.0.0",
-    "@arielsakin/pi-time-heist": "0.0.0"
+    "pi-fresh": "0.0.0",
+    "pi-fork-off": "0.0.0",
+    "pi-pluck": "0.0.0",
+    "pi-time-heist": "0.0.0"
   },
   "bundleDependencies": [
-    "@arielsakin/pi-fresh",
-    "@arielsakin/pi-fork-off",
-    "@arielsakin/pi-pluck",
-    "@arielsakin/pi-time-heist"
+    "pi-fresh",
+    "pi-fork-off",
+    "pi-pluck",
+    "pi-time-heist"
   ],
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"

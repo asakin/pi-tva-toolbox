@@ -12,13 +12,13 @@ chose.
 ## Install
 
 ```bash
-pi install npm:@arielsakin/pi-time-heist
+pi install npm:pi-time-heist
 ```
 
 Try it without installing:
 
 ```bash
-pi -e npm:@arielsakin/pi-time-heist
+pi -e npm:pi-time-heist
 ```
 
 Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the

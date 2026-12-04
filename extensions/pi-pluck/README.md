@@ -8,13 +8,13 @@ then on the matching turns leave the model's window. They stay in the session fi
 ## Install
 
 ```bash
-pi install npm:@arielsakin/pi-pluck
+pi install npm:pi-pluck
 ```
 
 Try it without installing:
 
 ```bash
-pi -e npm:@arielsakin/pi-pluck
+pi -e npm:pi-pluck
 ```
 
 Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the

@@ -8,13 +8,13 @@ branch stays in `/tree`.
 ## Install
 
 ```bash
-pi install npm:@arielsakin/pi-fresh
+pi install npm:pi-fresh
 ```
 
 Try it without installing:
 
 ```bash
-pi -e npm:@arielsakin/pi-fresh
+pi -e npm:pi-fresh
 ```
 
 Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the

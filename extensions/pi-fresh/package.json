@@ -1,6 +1,6 @@
 {
   "name": "pi-fresh",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Start a fresh branch at the root of a pi session (/fresh, /clear), optionally with a branch summary, while keeping the old thread in /tree",
   "type": "module",
   "license": "MIT",

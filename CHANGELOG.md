@@ -6,11 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- `/fork-off` can answer a batch of questions in parallel and save each reply as a branch in the original session.
+## [0.1.1] - 2026-12-04
 
-- The toolbox, its four extensions, and the shared library are now licensed under MIT.
+- pi-pluck's README shows an animated demo.
+- Releases publish straight to npm through trusted publishing, without a manual staging approval.
 
 ## [0.1.0] - 2026-12-04
+
+- `/fork-off` can answer a batch of questions in parallel and save each reply as a branch in the original session.
+- The toolbox, its four extensions, and the shared library are licensed under MIT.
 
 ### pi-tva-toolbox
 - First release of the umbrella package, bundling pi-fresh, pi-fork-off, pi-pluck, and pi-time-heist.

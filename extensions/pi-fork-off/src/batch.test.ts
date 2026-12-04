@@ -46,7 +46,8 @@ test("persist sibling turns, retain parent on resume, and find the latest contin
 		const origin = sm.appendMessage(turn("root").user);
 		const rows: Row[] = ["first", "second"].map(question => ({ question, status: "answered", detail: "", turn: turn(question) }));
 		rows.push({ question: "third", status: "failed", detail: "timeout" });
-		const batch = recordBatch(sm, origin, rows);
+		const startedAt = new Date(2026, 11, 4, 14, 22, 7);
+		const batch = recordBatch(sm, origin, rows, startedAt);
 		assert.equal(sm.getLeafId(), origin);
 		const reopened = SessionManager.open(sm.getSessionFile()!);
 		const receipt = reopened.getLeafEntry();
@@ -55,12 +56,13 @@ test("persist sibling turns, retain parent on resume, and find the latest contin
 		for (const row of batch.rows.slice(0, 2)) {
 			const path = reopened.getBranch(row.answerId);
 			assert.deepEqual(path.slice(1).map(e => e.type === "message" && e.message), [turn(row.question).user, turn(row.question).answer]);
-			assert.equal(reopened.getLabel(row.answerId!), row.question);
+			assert.equal(reopened.getLabel(path[1]!.id), "🔀 forked off at 14:22:07");
+			assert.equal(reopened.getLabel(row.answerId!), undefined);
 		}
 		reopened.branch(batch.rows[0]!.answerId!);
 		reopened.appendMessage(turn("follow-up").user);
 		const tip = reopened.appendMessage(turn("follow-up").answer);
-		recordBatch(reopened, tip, [rows[1]!]);
+		recordBatch(reopened, tip, [rows[1]!], startedAt);
 		const recent = history({ sessionManager: reopened });
 		assert.equal(recent.length, 4);
 		assert.equal(recent[1]?.tip, tip);
@@ -68,7 +70,7 @@ test("persist sibling turns, retain parent on resume, and find the latest contin
 		assert.equal(recent[2]?.tip, batch.rows[1]?.answerId);
 		assert.equal(recent[3]?.preview, "timeout");
 		const before = reopened.getEntryCount();
-		assert.throws(() => recordBatch(reopened, origin, rows), /position changed/);
+		assert.throws(() => recordBatch(reopened, origin, rows, startedAt), /position changed/);
 		assert.equal(reopened.getEntryCount(), before);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });

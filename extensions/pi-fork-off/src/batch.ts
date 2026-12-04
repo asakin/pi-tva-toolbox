@@ -1,3 +1,4 @@
+import { clockLabel } from "./clock-label.ts";
 import type { ExtensionCommandContext, SessionEntry, SessionManager } from "@earendil-works/pi-coding-agent";
 
 type MessageEntry = Extract<SessionEntry, { type: "message" }>;
@@ -39,18 +40,19 @@ export async function askAll(
 }
 
 /** No await while the live writer is off the parent branch. Pi's in-memory agent is never moved. */
-export function recordBatch(sm: SessionManager, origin: string, rows: Row[]): Batch {
+export function recordBatch(sm: SessionManager, origin: string, rows: Row[], startedAt: Date): Batch {
 	if (sm.getLeafId() !== origin) throw new Error("Session position changed while answering.");
 	const batch: Batch = { origin, rows: [] };
+	const label = `🔀 forked off at ${clockLabel(startedAt)}`;
 	try {
 		for (const row of rows) {
 			const saved: SavedRow = { question: row.question };
 			batch.rows.push(saved);
 			if (row.turn) {
 				sm.branch(origin);
-				sm.appendMessage(row.turn.user);
+				const questionId = sm.appendMessage(row.turn.user);
 				saved.answerId = sm.appendMessage(row.turn.answer);
-				sm.appendLabelChange(saved.answerId, row.question.replace(/\s+/g, " ").slice(0, 72));
+				sm.appendLabelChange(questionId, label);
 			} else {
 				saved.error = row.detail || "No answer";
 			}

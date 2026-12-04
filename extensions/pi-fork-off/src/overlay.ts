@@ -47,6 +47,7 @@ export async function openOverlay(ctx: ExtensionCommandContext, shutdown: AbortS
 			if (!questions.length || questions.length > MAX_QUESTIONS) {
 				hint = `Enter 1–${MAX_QUESTIONS} questions, one per line.`; redraw(); return;
 			}
+			const startedAt = new Date();
 			page = "running";
 			rows = questions.map(question => ({ question, detail: "", status: "waiting" }));
 			timer = setInterval(() => { frame++; redraw(); }, 100);
@@ -60,7 +61,7 @@ export async function openOverlay(ctx: ExtensionCommandContext, shutdown: AbortS
 				await new Promise<void>(resolve => setTimeout(resolve, 32));
 				if (disposed || controller.signal.aborted) return;
 				if (!ctx.isIdle() || ctx.hasPendingMessages()) throw new Error("Parent session became busy.");
-				recordBatch(fork.writer, fork.origin, rows);
+				recordBatch(fork.writer, fork.origin, rows, startedAt);
 				const count = rows.filter(row => row.turn).length;
 				close({ notice: `Created ${count} of ${rows.length} branches. ${count < rows.length ? "See failed questions in /fork-off." : "Open /fork-off or /tree to continue."}` });
 			} catch (error) {

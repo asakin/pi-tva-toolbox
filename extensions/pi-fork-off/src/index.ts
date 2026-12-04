@@ -1,3 +1,4 @@
+import { clockLabel } from "./clock-label.ts";
 import { openOverlay } from "./overlay.ts";
 import type { ExtensionAPI, ExtensionCommandContext, SessionManager } from "@earendil-works/pi-coding-agent";
 
@@ -36,11 +37,6 @@ export function parseSlugs(args: string): { slugs: string[] } | { error: string 
     seen.add(slug);
   }
   return { slugs };
-}
-
-function clockLabel(now: Date): string {
-  const pad = (n: number) => n.toString().padStart(2, "0");
-  return `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 }
 
 export interface ForkOffResult {

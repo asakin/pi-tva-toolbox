@@ -352,14 +352,22 @@ describe("buildConfirmMessage", () => {
 			provider: "test",
 			modelId: "test-model",
 		} as SessionEntry;
-		const turns = turnsFromBranch([model, ...sampleBranch()]);
-		const plan = planForgetfulRewrite(turns, /hello|banana/i, "hello|banana");
+		const turns = turnsFromBranch([
+			model,
+			msg("u1", "m1", "user", "hello"),
+			msg("tr1", "u1", "toolResult", [{ type: "text", text: "banana" }]),
+			msg("u2", "tr1", "user", "talk about banana"),
+			msg("u3", "u2", "user", "continue"),
+		]);
+		const plan = planForgetfulRewrite(turns, /banana/i, "banana");
 		assert.strictEqual(plan.ok, true);
 		if (!plan.ok) return;
 		assert.strictEqual(plan.originalTurnCount, 3);
 		assert.strictEqual(plan.keptTurnCount, 1);
 		const message = buildConfirmMessage(plan);
-		assert.match(message, /session head|first user|prompt/i);
+		assert.match(message, /Matched 2 of 3 turns/);
+		assert.match(message, /opening turn matched and will be kept/i);
+		assert.match(message, /Forgetting 1 later matching turn/);
 		assert.match(message, /Keeping: hello/);
 		assert.match(message, /Turns to forget:/i);
 		assert.match(message, /talk about banana/);

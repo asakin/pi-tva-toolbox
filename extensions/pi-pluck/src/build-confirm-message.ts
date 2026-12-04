@@ -13,12 +13,10 @@ export function buildConfirmMessage(
 
 	if (plan.rootProtected) {
 		lines.push(
-			`Matched ${plan.skippedCount} of ${plan.originalTurnCount} turn(s); session head stays.`,
+			`Matched ${plan.skippedCount + 1} of ${plan.originalTurnCount} turns.`,
 		);
 		lines.push("");
-		lines.push(
-			"Warning: first user prompt matched but the whole head turn is kept.",
-		);
+		lines.push("The opening turn matched and will be kept.");
 		const keptPrompt = headUserPreview(plan);
 		if (keptPrompt) {
 			lines.push(`Keeping: ${keptPrompt}`);

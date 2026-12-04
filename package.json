@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Session-tree tools for pi, the terminal coding agent",
   "author": "Ariel Sakin",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "private": false,
   "engines": {
@@ -26,7 +26,7 @@
   ],
   "pi": {
     "extensions": [
-      "node_modules/@arielsakin/pi-clear/src/index.ts",
+      "node_modules/@arielsakin/pi-fresh/src/index.ts",
       "node_modules/@arielsakin/pi-fork-off/src/index.ts",
       "node_modules/@arielsakin/pi-pluck/src/index.ts",
       "node_modules/@arielsakin/pi-time-heist/src/index.ts"
@@ -39,13 +39,13 @@
     "version:set": "node scripts/set-version.mjs"
   },
   "dependencies": {
-    "@arielsakin/pi-clear": "1.0.0",
+    "@arielsakin/pi-fresh": "1.0.0",
     "@arielsakin/pi-fork-off": "1.0.0",
     "@arielsakin/pi-pluck": "1.0.0",
     "@arielsakin/pi-time-heist": "1.0.0"
   },
   "bundleDependencies": [
-    "@arielsakin/pi-clear",
+    "@arielsakin/pi-fresh",
     "@arielsakin/pi-fork-off",
     "@arielsakin/pi-pluck",
     "@arielsakin/pi-time-heist"

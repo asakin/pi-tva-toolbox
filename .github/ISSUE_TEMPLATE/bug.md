@@ -5,7 +5,7 @@ title: "[<extension>] "
 labels: bug
 ---
 
-**Extension**: pi-clear / pi-fork-off / pi-pluck / pi-time-heist / pi-tva-toolbox
+**Affected package**: pi-fresh / pi-fork-off / pi-pluck / pi-time-heist / pi-tva-toolbox (umbrella)
 
 **Versions**
 

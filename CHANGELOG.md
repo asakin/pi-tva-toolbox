@@ -6,13 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- The toolbox, its four extensions, and the shared library are now licensed under MIT.
+
 ## [1.0.0] - 2026-08-25
 
 ### pi-tva-toolbox
-- First release of the umbrella package, bundling pi-clear, pi-fork-off, pi-pluck, and pi-time-heist.
+- First release of the umbrella package, bundling pi-fresh, pi-fork-off, pi-pluck, and pi-time-heist.
 
-### @arielsakin/pi-clear
-- `/clear`: rewind the active branch to before its first user message and start a new branch there.
+### @arielsakin/pi-fresh
+- `/fresh [label]` (alias `/clear [label]`): rewind the active branch to before its first user message, optionally carry over a branch summary, and keep the old branch labeled in `/tree`.
 
 ### @arielsakin/pi-fork-off
 - `/fork-off`: fork one point of a session into several labeled branches.

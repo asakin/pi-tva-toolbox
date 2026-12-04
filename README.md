@@ -1,6 +1,6 @@
 # pi-tva-toolbox
 
-[![npm](https://img.shields.io/npm/v/pi-tva-toolbox)](https://www.npmjs.com/package/pi-tva-toolbox) [![CI](https://github.com/asakin/pi-tva-toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/asakin/pi-tva-toolbox/actions/workflows/ci.yml) [![pi](https://img.shields.io/badge/pi-1.x-blue)](https://pi.dev) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+[![npm](https://img.shields.io/npm/v/pi-tva-toolbox)](https://www.npmjs.com/package/pi-tva-toolbox) [![CI](https://github.com/asakin/pi-tva-toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/asakin/pi-tva-toolbox/actions/workflows/ci.yml) [![pi](https://img.shields.io/badge/pi-1.x-blue)](https://pi.dev) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 pi-tva-toolbox — Tree · Versions · Alternatives. Session-tree tools for
 [pi](https://pi.dev), the terminal coding agent.
@@ -25,10 +25,7 @@ starts a new branch from a point.
 | [pi-time-heist](extensions/pi-time-heist) | fork, then `/heist` | Fork a session from any point in its tree into a *different* working directory |
 | [pi-fork-off](extensions/pi-fork-off) | `/fork-off` | Fork one point into several labeled branches, to explore in parallel |
 | [pi-pluck](extensions/pi-pluck) | `/pluck` | Forget every turn matching a regex on the active branch (one note appended, nothing cloned or deleted); `/unpluck` restores |
-| [pi-clear](extensions/pi-clear) | `/clear` | Rewind the session to its first user message as a new branch |
-
-Two related tools, pi-pruner and pi-version-sentinel, are standalone extensions
-maintained outside this repository and are not part of the umbrella.
+| [pi-fresh](extensions/pi-fresh) | `/fresh`, `/clear` | Start a fresh branch at the root of the session, optionally with a label and branch summary |
 
 ## Install
 
@@ -44,7 +41,7 @@ Or any extension on its own — each is published separately under `@arielsakin`
 pi install npm:@arielsakin/pi-time-heist
 pi install npm:@arielsakin/pi-fork-off
 pi install npm:@arielsakin/pi-pluck
-pi install npm:@arielsakin/pi-clear
+pi install npm:@arielsakin/pi-fresh
 ```
 
 Or straight from git (the toolbox):
@@ -70,7 +67,7 @@ To load only some of the toolbox's extensions, use the object form in your setti
 
 ### Layout
 
-This repo publishes **N+1 packages** from one monorepo: every tool under
+This repo contains four extensions, the umbrella package, and a shared library. Every tool under
 `extensions/` is its own npm workspace and npm package (`@arielsakin/pi-*`), and the
 root `pi-tva-toolbox` is an umbrella that depends on all of them, bundles them
 (`bundleDependencies`), and points `pi.extensions` at
@@ -149,4 +146,4 @@ is configured in its own npmjs.com settings, which exist only once the package d
 
 ## License
 
-Apache 2.0
+[MIT](LICENSE)

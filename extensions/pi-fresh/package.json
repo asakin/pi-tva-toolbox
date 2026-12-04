@@ -1,9 +1,9 @@
 {
-  "name": "@arielsakin/pi-clear",
+  "name": "@arielsakin/pi-fresh",
   "version": "1.0.0",
-  "description": "Rewind a pi session to before its first message as a new branch of the session tree: /clear as the counter to /new",
+  "description": "Start a fresh branch at the root of a pi session (/fresh, /clear), optionally with a branch summary, while keeping the old thread in /tree",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "author": "Ariel Sakin",
   "private": false,
   "engines": {
@@ -47,7 +47,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/asakin/pi-tva-toolbox.git",
-    "directory": "extensions/pi-clear"
+    "directory": "extensions/pi-fresh"
   },
   "bugs": {
     "url": "https://github.com/asakin/pi-tva-toolbox/issues"

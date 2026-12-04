@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The toolbox, its four extensions, and the shared library are now licensed under MIT.
 
-## [1.0.0] - 2026-08-25
+## [0.1.0] - 2026-12-04
 
 ### pi-tva-toolbox
 - First release of the umbrella package, bundling pi-fresh, pi-fork-off, pi-pluck, and pi-time-heist.
@@ -28,5 +28,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### @arielsakin/pi-tva-lib
 - Shared internals for the extensions. Trace logging to `~/.pi/agent/tva.log` is opt-in via `PI_TVA_DEBUG=1`.
 
-[Unreleased]: https://github.com/asakin/pi-tva-toolbox/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/asakin/pi-tva-toolbox/releases/tag/v1.0.0
+[Unreleased]: https://github.com/asakin/pi-tva-toolbox/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/asakin/pi-tva-toolbox/releases/tag/v0.1.0

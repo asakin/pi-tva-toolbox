@@ -126,23 +126,27 @@ To ship a new tool: add the workspace under `extensions/`, add it to the root
 All packages move in lockstep:
 
 ```bash
-npm run version:set 1.1.0   # root, lib, every extension, and every internal pin
+npm run version:set 0.1.0   # root, lib, every extension, and every internal pin
 ```
 
-Commit, tag `v1.1.0`, publish a GitHub release for that tag.
-`.github/workflows/publish.yml` checks the tag against the version, runs check + test,
-then publishes the lib, each extension, and the umbrella via npm trusted publishing,
-skipping any package whose version is already on the registry.
+Commit, push `main`, and push tag `v0.1.0`. `.github/workflows/publish.yml` checks
+the tag against the version, runs check + test, then stages the lib, each extension,
+and the umbrella via `npm stage publish` (skipping any package whose version is
+already on the registry). Approve each staged release with `npm stage approve`
+(lib first, then the extensions, then the umbrella), and create the GitHub release.
 
-The first publish of every package is manual, because each package's trusted publisher
-is configured in its own npmjs.com settings, which exist only once the package does:
+The first bootstrap publish of every package (`0.0.0`) is manual, because each
+package's trusted publisher is configured in its own npmjs.com settings, which exist
+only once the package does:
 
-1. `npm run check && npm test` must be green.
-2. `npm publish -w lib` (`@arielsakin/pi-tva-lib` first; pi-time-heist depends on it).
-3. `npm publish -w extensions/<tool>` for each extension.
-4. `npm publish` at the root for the umbrella.
-5. On npmjs.com, add the GitHub Actions trusted publisher (`publish.yml`) to each
-   package's settings so the workflow can publish the next release.
+1. `npm run version:set 0.0.0`, then `npm ci --ignore-scripts && npm run check && npm test`.
+2. `npm publish -w lib`, then `npm publish -w extensions/<tool>` for each extension,
+   then `npm publish` at the root for the umbrella.
+3. On npmjs.com, add the GitHub Actions trusted publisher (`publish.yml`, both
+   optional action checkboxes unticked) to each package's settings.
+4. Bump to `0.1.0` (`npm run version:set 0.1.0`), update `CHANGELOG.md`, commit,
+   push `main` and tag `v0.1.0`, approve the staged releases, and unpublish the
+   `0.0.0` and `0.0.0-stage` placeholders.
 
 ## License
 

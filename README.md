@@ -10,8 +10,8 @@ forget, and move those branches: rewinding a session to its first message, forki
 point into several labeled branches, forgetting selected turns on the active branch, and
 forking a branch into a different working directory.
 
-Requires pi 1.x and Node >= 22.19. Nothing leaves your machine: no extension in this
-toolbox collects or sends telemetry, and none makes network requests.
+Requires pi 1.x and Node >= 22.19. The extensions collect no telemetry. Parallel questions in
+`/fork-off` use your configured model provider.
 
 Vocabulary: a *session tree* is the whole history of a session; a *branch* is one path
 through it; the *active branch* is the one the model sees; a *turn* is one user message
@@ -23,7 +23,7 @@ starts a new branch from a point.
 | Extension | Trigger | What it does |
 | --- | --- | --- |
 | [pi-time-heist](extensions/pi-time-heist) | fork, then `/heist` | Fork a session from any point in its tree into a *different* working directory |
-| [pi-fork-off](extensions/pi-fork-off) | `/fork-off` | Fork one point into several labeled branches, to explore in parallel |
+| [pi-fork-off](extensions/pi-fork-off) | `/fork-off` | Ask several questions in parallel and continue each answer as a labeled branch |
 | [pi-pluck](extensions/pi-pluck) | `/pluck` | Forget every turn matching a regex on the active branch (one note appended, nothing cloned or deleted); `/unpluck` restores |
 | [pi-fresh](extensions/pi-fresh) | `/fresh`, `/clear` | Start a fresh branch at the root of the session, optionally with a label and branch summary |
 

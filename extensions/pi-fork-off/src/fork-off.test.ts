@@ -177,6 +177,7 @@ function handlerWith(sm: SessionManager, hasUI = true) {
   const notices: Array<{ text: string; level: string }> = [];
   const handlers = new Map<string, Handler>();
   registerForkOff({
+    on: () => {},
     registerCommand: (name: string, spec: { handler: Handler }) => handlers.set(name, spec.handler),
   } as unknown as ExtensionAPI);
   const handler = handlers.get("fork-off");

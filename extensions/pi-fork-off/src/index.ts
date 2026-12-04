@@ -1,3 +1,4 @@
+import { openOverlay } from "./overlay.ts";
 import type { ExtensionAPI, ExtensionCommandContext, SessionManager } from "@earendil-works/pi-coding-agent";
 
 const MAX_BRANCHES = 20;
@@ -98,9 +99,17 @@ function report(ctx: ExtensionCommandContext, message: string, level: "info" | "
 }
 
 export default function (pi: ExtensionAPI) {
+  let batch: AbortController | undefined;
+  pi.on("session_shutdown", () => batch?.abort());
   pi.registerCommand("fork-off", {
-    description: "Fork the current point into several labeled branches to explore in parallel",
+    description: "Ask parallel questions in an overlay, or create named branches with arguments",
     handler: async (args: string, ctx) => {
+      if (batch) return report(ctx, "pi-fork-off: a batch is already open.", "error");
+      if (!args.trim() && ctx.mode === "tui") {
+        batch = new AbortController();
+        try { await openOverlay(ctx, batch.signal); } finally { batch = undefined; }
+        return;
+      }
       const parsed = parseSlugs(args);
       if ("error" in parsed) {
         report(ctx, parsed.error, "error");

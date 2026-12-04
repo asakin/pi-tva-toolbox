@@ -6,7 +6,8 @@ These extensions run inside pi with the full permissions of the user who started
 
 - pi-fresh, pi-fork-off, pi-pluck: append entries to the current session file through pi's SessionManager. Nothing is deleted.
 - pi-time-heist: creates a new session file in pi's session store for the directory you choose. The source session is not modified. Nothing is written inside the target working directory.
-- No extension collects or sends telemetry, and none opens a network connection. pi-time-heist can write a local trace to `~/.pi/agent/tva.log`, only when `PI_TVA_DEBUG=1` is set.
+- The interactive /fork-off batch sends each question and its branch context to the configured model provider. Workers start with tools disabled.
+- No extension collects or sends telemetry. pi-time-heist can write a local trace to `~/.pi/agent/tva.log`, only when `PI_TVA_DEBUG=1` is set.
 
 ## Reporting
 

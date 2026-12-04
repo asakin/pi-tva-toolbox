@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- `/fork-off` can answer a batch of questions in parallel and save each reply as a branch in the original session.
+
 - The toolbox, its four extensions, and the shared library are now licensed under MIT.
 
 ## [0.1.0] - 2026-12-04

@@ -1,12 +1,6 @@
 # pi-fork-off
 
-`/fork-off` forks the current point of a [pi](https://pi.dev) session into several
-labeled branches at once and leaves you where you were. Walk into any of them from
-`/tree`.
-
-Pi's `/fork` makes one branch and moves you into it. `/fork-off` prepares many from
-the current leaf, one per approach, model, or hypothesis, so you can explore them in
-any order.
+Ask several questions from the same point in a [pi](https://pi.dev) conversation. Pi answers them concurrently, saves each question and reply as a labeled branch, and returns you to the conversation you were in.
 
 ## Install
 
@@ -23,9 +17,17 @@ pi -e npm:@arielsakin/pi-fork-off
 Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the
 [root README](https://github.com/asakin/pi-tva-toolbox#readme).
 
-## Usage
+## Ask questions in parallel
 
-Numbered branches:
+Open `/fork-off` in an idle interactive session. Enter up to six questions, one per line, and press **Ctrl+R**. Each question starts a separate tool-free model turn with the current branch history. The overlay shows progress and an answer preview. **Esc** during inference cancels the batch.
+
+When the questions finish, the overlay shows **Generating branches…** and records the successful replies in the original session. Each assistant message retains its model and usage. The parent conversation stays active. Requests use your configured model provider and may incur charges for each question.
+
+Open `/fork-off` again anywhere in the session to browse previous batches. Use the arrows to preview answers, **Enter** to resume the latest reply in an exploration, **o** to visit its fork point, or **n** to ask new questions here. Failed questions show their error and can be reused at the current point. Pi's native `/tree` can open and continue the completed branches even with the extension disabled.
+
+## Prepare empty branches
+
+Use arguments to create empty labeled branches without running a model. Numbered branches:
 
 ```text
 /fork-off 3
@@ -56,7 +58,7 @@ Two things to know in `/tree`:
 - On first entry, pi asks whether to summarize the branch you are leaving, as it does
   for any `/tree` jump. Either answer is fine; the new branches are not affected.
 
-## Behavior
+### Empty branch behavior
 
 - **Branches fan out from the current leaf.** Each carries the whole conversation up to
   that point.
@@ -73,7 +75,7 @@ Two things to know in `/tree`:
 - **Maximum 20 branches** per invocation.
 - Requires a non-empty session.
 
-## Implementation note
+### Empty branch markers
 
 Each branch is two entries: a head that carries the brief, and the labeled marker below
 it that you select. Pi treats selecting a `custom_message` as "rewind and let me retype
@@ -81,9 +83,7 @@ this", so it moves the leaf to the selected entry's *parent*. One labeled node p
 branch would therefore send you back to the shared fork point instead of into the
 branch.
 
-The extension writes through four `SessionManager` methods on `ctx.sessionManager`:
-`branch`, `appendCustomMessageEntry`, `appendLabelChange`, and `appendCustomEntry`.
-See the comments in `src/index.ts`.
+The extension uses Pi’s live session manager to write branches. The command context types this manager as read-only. Batch recording also uses its `appendMessage` method. A context-neutral batch record on the original path preserves the conversation position when reopening the session.
 
 Part of [pi-tva-toolbox](https://github.com/asakin/pi-tva-toolbox): session-tree tools for pi.
 

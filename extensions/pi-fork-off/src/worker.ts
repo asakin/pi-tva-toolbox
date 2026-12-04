@@ -6,13 +6,16 @@ import type { FirstTurn } from "./batch.ts";
 
 export async function firstTurn(ctx: ExtensionCommandContext, branch: SessionEntry[], question: string,
 	preview: (text: string) => void, signal: AbortSignal): Promise<FirstTurn> {
+	const cwd = ctx.cwd;
+	const trusted = ctx.isProjectTrusted();
+	const thinkingLevel = ctx.thinkingLevel;
 	const model = ctx.model;
 	if (!model) throw new Error("Select a model first.");
 	const prompt = ctx.getSystemPromptOptions();
 	const args = parseArgs(process.argv.slice(2));
 	const services = await createAgentSessionServices({
-		cwd: ctx.cwd, modelRuntimeSignal: signal, extensionFlagValues: args.unknownFlags,
-		resourceLoaderReloadOptions: { resolveProjectTrust: async () => ctx.isProjectTrusted() },
+		cwd, modelRuntimeSignal: signal, extensionFlagValues: args.unknownFlags,
+		resourceLoaderReloadOptions: { resolveProjectTrust: async () => trusted },
 		resourceLoaderOptions: {
 			systemPrompt: prompt.customPrompt, appendSystemPrompt: prompt.appendSystemPrompt ? [prompt.appendSystemPrompt] : [],
 			additionalExtensionPaths: args.extensions, noExtensions: args.noExtensions,
@@ -23,9 +26,9 @@ export async function firstTurn(ctx: ExtensionCommandContext, branch: SessionEnt
 	signal.throwIfAborted();
 	const failure = services.diagnostics.find(d => d.type === "error");
 	if (failure) throw new Error(failure.message);
-	const worker = SessionManager.inMemory(ctx.cwd, undefined, structuredClone(branch));
+	const worker = SessionManager.inMemory(cwd, undefined, structuredClone(branch));
 	const { session, extensionsResult } = await createAgentSessionFromServices({
-		services, sessionManager: worker, model, thinkingLevel: ctx.thinkingLevel, tools: [],
+		services, sessionManager: worker, model, thinkingLevel, tools: [],
 	});
 	const abort = () => { void session.abort(); };
 	signal.addEventListener("abort", abort, { once: true });
@@ -51,6 +54,12 @@ export async function firstTurn(ctx: ExtensionCommandContext, branch: SessionEnt
 		return { user, answer };
 	} finally {
 		signal.removeEventListener("abort", abort);
-		session.dispose();
+		// The worker hosts extensions. Let them release timers and subscriptions
+		// while their context is still valid, including on cancellation or error.
+		try {
+			await session.extensionRunner.emit({ type: "session_shutdown", reason: "quit" });
+		} finally {
+			session.dispose();
+		}
 	}
 }

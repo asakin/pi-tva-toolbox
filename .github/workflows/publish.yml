@@ -1,19 +1,21 @@
 name: Publish
 
-# Stages every package in this repo to npm when a v* tag is pushed: the lib
+# Publishes every package in this repo to npm when a v* tag is pushed: the lib
 # first, then each extension, then the umbrella that bundles them. Versions
 # move in lockstep (npm run version:set), so the tag is the version of all of
 # them. A package whose version is already on the registry is skipped, so a
-# re-run after a partial failure stages the rest.
+# re-run after a partial failure publishes the rest.
 on:
   push:
     tags:
       - 'v*'
 
 # Trusted publishing: npm authenticates this job by its OIDC token, so there is
-# no long-lived NPM_TOKEN secret. Each package's trusted publisher (GitHub
-# Actions, this repo, workflow file publish.yml) is configured in that package's
-# own npmjs.com settings, which exist only after its first 0.0.0 publish.
+# no long-lived NPM_TOKEN secret and no manual approval, and npm attaches
+# provenance automatically. Each package's trusted publisher (GitHub Actions,
+# this repo, workflow file publish.yml, "Allow npm publish" ticked) is
+# configured in that package's own npmjs.com settings, which exist only after
+# its first 0.0.0 publish.
 permissions:
   id-token: write
   contents: read
@@ -40,10 +42,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm test
-      - name: Stage lib, extensions, then the umbrella
+      - name: Publish lib, extensions, then the umbrella
         run: |
           set -euo pipefail
-          stage() { # $1 = workspace dir, or "." for the umbrella root
+          publish() { # $1 = workspace dir, or "." for the umbrella root
             local dir="$1" name version
             name="$(node -p "require('./$dir/package.json').name")"
             version="$(node -p "require('./$dir/package.json').version")"
@@ -51,8 +53,8 @@ jobs:
               echo "skip $name@$version (already on the registry)"
               return
             fi
-            if [ "$dir" = "." ]; then npm stage publish; else npm stage publish -w "$dir"; fi
+            if [ "$dir" = "." ]; then npm publish; else npm publish -w "$dir"; fi
           }
-          stage lib
-          for d in extensions/*/; do stage "${d%/}"; done
-          stage .
+          publish lib
+          for d in extensions/*/; do publish "${d%/}"; done
+          publish .

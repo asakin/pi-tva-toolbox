@@ -1,4 +1,4 @@
-import { clockLabel } from "./clock-label.ts";
+import { localTimestamp } from "./clock-label.ts";
 import type { ExtensionCommandContext, SessionEntry, SessionManager } from "@earendil-works/pi-coding-agent";
 
 type MessageEntry = Extract<SessionEntry, { type: "message" }>;
@@ -43,7 +43,7 @@ export async function askAll(
 export function recordBatch(sm: SessionManager, origin: string, rows: Row[], startedAt: Date): Batch {
 	if (sm.getLeafId() !== origin) throw new Error("Session position changed while answering.");
 	const batch: Batch = { origin, rows: [] };
-	const label = `🔀 forked off at ${clockLabel(startedAt)}`;
+	const label = `🔀 forked off at ${localTimestamp(startedAt)}`;
 	try {
 		for (const row of rows) {
 			const saved: SavedRow = { question: row.question };

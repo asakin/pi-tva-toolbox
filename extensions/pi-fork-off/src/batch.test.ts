@@ -56,7 +56,7 @@ test("persist sibling turns, retain parent on resume, and find the latest contin
 		for (const row of batch.rows.slice(0, 2)) {
 			const path = reopened.getBranch(row.answerId);
 			assert.deepEqual(path.slice(1).map(e => e.type === "message" && e.message), [turn(row.question).user, turn(row.question).answer]);
-			assert.equal(reopened.getLabel(path[1]!.id), "🔀 forked off at 14:22:07");
+			assert.equal(reopened.getLabel(path[1]!.id), "🔀 forked off at 2026-12-04 14:22:07");
 			assert.equal(reopened.getLabel(row.answerId!), undefined);
 		}
 		reopened.branch(batch.rows[0]!.answerId!);

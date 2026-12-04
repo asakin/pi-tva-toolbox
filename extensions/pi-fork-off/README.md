@@ -21,7 +21,7 @@ Or the whole set: `pi install npm:pi-tva-toolbox`. For a local checkout, see the
 
 Open `/fork-off` in an idle interactive session. Enter up to six questions, one per line, and press **Ctrl+R**. Each question starts a separate tool-free model turn with the current branch history. The overlay shows progress and an answer preview. **Esc** during inference cancels the batch.
 
-When the questions finish, the overlay shows **Generating branches…** and records the successful replies in the original session. In `/tree`, each opening user turn carries a label such as `🔀 forked off at 14:22:07`, using the local time the batch started. Each assistant message retains its model and usage. The parent conversation stays active. Requests use your configured model provider and may incur charges for each question.
+When the questions finish, the overlay shows **Generating branches…** and records the successful replies in the original session. In `/tree`, each opening user turn carries a label such as `🔀 forked off at 2026-12-04 14:22:07`, using the local date and time the batch started. Each assistant message retains its model and usage. The parent conversation stays active. Requests use your configured model provider and may incur charges for each question.
 
 Open `/fork-off` again anywhere in the session to browse previous batches. Use the arrows to preview answers, **Enter** to resume the latest reply in an exploration, **o** to visit its fork point, or **n** to ask new questions here. Failed questions show their error and can be reused at the current point. Pi's native `/tree` can open and continue the completed branches even with the extension disabled.
 

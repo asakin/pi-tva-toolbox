@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Fork a pi session from any point in its tree into a different working directory",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "author": "Ariel Sakin",
   "private": false,
   "engines": {

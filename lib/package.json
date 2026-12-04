@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Shared logger for the pi-tva-toolbox extensions; a runtime dependency of pi-time-heist",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "author": "Ariel Sakin",
   "private": false,
   "engines": {

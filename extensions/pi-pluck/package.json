@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Forget the turns that match a regex: one note on the active branch, nothing deleted, /unpluck restores",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "author": "Ariel Sakin",
   "private": false,
   "engines": {

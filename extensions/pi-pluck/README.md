@@ -84,4 +84,4 @@ Part of [pi-tva-toolbox](https://github.com/asakin/pi-tva-toolbox): session-tree
 
 ## License
 
-Apache 2.0
+[MIT](LICENSE)

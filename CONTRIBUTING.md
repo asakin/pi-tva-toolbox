@@ -30,7 +30,7 @@ Contribute with plain git: fork, branch, open a pull request. Do not rewrite his
 
 ## Adding an extension
 
-1. Create `extensions/<name>/` with `package.json` (name `<name>`, current lockstep version, `files` including `src/index.ts`, a `pi` manifest), `src/index.ts`, `README.md` with an Install block, `LICENSE`, and `NOTICE`.
+1. Create `extensions/<name>/` with `package.json` (name `<name>`, current lockstep version, `files` including `src/index.ts`, a `pi` manifest), `src/index.ts`, `README.md` with an Install block, and `LICENSE`.
 2. Add it to the root `dependencies`, `bundleDependencies`, and `pi.extensions`.
 3. Add a row to the extensions table in the root `README.md`. That table must match `extensions/` on disk.
 4. Add a line under `[Unreleased]` in `CHANGELOG.md`.

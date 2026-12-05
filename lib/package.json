@@ -20,8 +20,7 @@
     "src",
     "!src/**/*.test.ts",
     "README.md",
-    "LICENSE",
-    "NOTICE"
+    "LICENSE"
   ],
   "exports": {
     ".": "./src/index.ts",

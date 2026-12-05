@@ -5,12 +5,8 @@
   "type": "module",
   "license": "MIT",
   "author": "Ariel Sakin",
-  "private": false,
   "engines": {
     "node": ">=22.19.0"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "keywords": [
     "pi-package",

@@ -5,7 +5,6 @@
   "author": "Ariel Sakin",
   "license": "MIT",
   "type": "module",
-  "private": false,
   "engines": {
     "node": ">=22.19.0"
   },

@@ -1,6 +1,6 @@
 {
   "name": "pi-tva-toolbox",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Session-tree tools for pi, the terminal coding agent",
   "author": "Ariel Sakin",
   "license": "MIT",
@@ -37,10 +37,10 @@
     "version:set": "node scripts/set-version.mjs"
   },
   "dependencies": {
-    "pi-fresh": "0.1.1",
-    "pi-fork-off": "0.1.1",
-    "pi-pluck": "0.1.1",
-    "pi-time-heist": "0.1.1"
+    "pi-fresh": "0.1.2",
+    "pi-fork-off": "0.1.2",
+    "pi-pluck": "0.1.2",
+    "pi-time-heist": "0.1.2"
   },
   "bundleDependencies": [
     "pi-fresh",

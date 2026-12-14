@@ -1,6 +1,6 @@
 {
   "name": "pi-time-heist",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fork a pi session from any point in its tree into a different working directory",
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@arielsakin/pi-tva-lib": "0.1.1"
+    "@arielsakin/pi-tva-lib": "0.1.2"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"

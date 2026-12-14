@@ -185,7 +185,10 @@ export default function (pi: ExtensionAPI) {
 
         // Written directly rather than through appendMessage, which would re-id
         // every entry and break the parent chain.
+        // pi creates a session directory only when it writes the first file
+        // there, and this write bypasses pi.
         const splicedLines = [header, ...branchEntries].map((e) => JSON.stringify(e));
+        await fs.mkdir(path.dirname(targetSessionFile), { recursive: true });
         await fs.writeFile(targetSessionFile, splicedLines.join("\n") + "\n", "utf-8");
         logDebug(`wrote header + ${branchEntries.length} entries`);
 

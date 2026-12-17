@@ -1,0 +1,10 @@
+{
+  "name": "siglify/toolbox-factory",
+  "version": "0.1.0",
+  "description": "Release maintenance for pi-tva-toolbox.",
+  "private": true,
+  "skills": [
+    "skills/tag-release",
+    "skills/check-pi-release"
+  ]
+}

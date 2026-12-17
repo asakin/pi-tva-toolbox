@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "PR_NUMBER": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    }
+  },
+  "required": [
+    "PR_NUMBER"
+  ],
+  "additionalProperties": false
+}

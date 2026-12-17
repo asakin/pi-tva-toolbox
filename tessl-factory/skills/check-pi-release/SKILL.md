@@ -1,0 +1,12 @@
+---
+name: check-pi-release
+description: Verify each newly published stable Pi npm version and prepare a toolbox release PR when compatibility requires a fix.
+---
+
+The package to watch is `@earendil-works/pi-coding-agent` on npm. Use the scheduled run to check for new stable versions in registry publication order, including multiple releases between runs and backports. This factory starts with the publication of Pi 1.8.0 as its baseline.
+
+Keep the record in one GitHub issue titled “Pi release compatibility” in asakin/pi-tva-toolbox. Find the issue opened by the factory app, including closed issues, or create it on first use. Use only the app’s own result comments as evidence of versions checked. A completed result names the exact Pi version, toolbox commit tested, checks run, and either a passing result or a link to a release-ready fix PR. Ignore prereleases. An interrupted check or a registry, install, or infrastructure failure stays pending for the next run.
+
+For each pending version, start from current main in a clean checkout and install the exact published version with install scripts disabled. Use the repository’s supported Node version. Verify the installed Pi version, run the workspace typechecks and tests, and smoke-test loading the extensions with that Pi CLI in a temporary empty profile. If all pass, record compatibility. A green check needs no toolbox version bump.
+
+When Pi breaks an extension, reproduce the specific failure, make the smallest compatible fix, and cover it with a regression test. Check the supported earlier Pi version too. Look for an existing factory compatibility PR before opening one. Combine compatible fixes in a single pending release PR, catching up on later Pi releases that arrive while it is open. Before marking the PR release-ready, test its actual head against all versions covered, including newer versions that passed on main. Record that head with the results and recheck after the branch changes. Link related Dependabot PRs. Work on a branch in this repository. Prepare a lockstep patch release with the version command, changelog and exact PR title from CONTRIBUTING.md. Re-read the current main version before choosing the bump. A pending PR that was closed unmerged records a maintainer decision; report it rather than reopening the same change automatically. Report any unresolved incompatibility on the tracking issue. The maintainer merges the release-ready PR and the tag automation handles the handoff to GitHub Actions.

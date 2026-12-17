@@ -129,11 +129,9 @@ All packages move in lockstep:
 npm run version:set 0.1.0   # root, lib, every extension, and every internal pin
 ```
 
-Commit, push `main`, and push tag `v0.1.0`. `.github/workflows/publish.yml` checks
-the tag against the version, runs check + test, then publishes the lib, each
-extension, and the umbrella via trusted publishing (skipping any package whose
-version is already on the registry). No tokens, no approvals. Then create the GitHub
-release.
+Open a release PR following [the release guide](CONTRIBUTING.md#releases).
+Merging it approves the tag. GitHub Actions publishes the packages to npm and
+creates the GitHub Release with the changelog notes.
 
 The first bootstrap publish of every package (`0.0.0`) is manual, because each
 package's trusted publisher is configured in its own npmjs.com settings, which exist

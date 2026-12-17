@@ -1,0 +1,58 @@
+{
+  "name": "siglify/pi-tva-toolbox",
+  "mode": "vendored",
+  "dependencies": {},
+  "actions": {
+    "tag-release": {
+      "skill": "file:tessl-factory#tag-release",
+      "environment": "toolbox-release",
+      "agent": "claude",
+      "model": "claude-haiku-5-5",
+      "timeout": "10m"
+    },
+    "check-pi-release": {
+      "skill": "file:tessl-factory#check-pi-release",
+      "environment": "toolbox-maintenance",
+      "agent": "claude",
+      "model": "claude-sonnet-5-5",
+      "concurrency": {
+        "keys": [
+          {
+            "key": "pi-release-compatibility",
+            "limit": 1
+          }
+        ]
+      }
+    }
+  },
+  "triggers": {
+    "release-pr-merged": {
+      "on": [
+        "github:pull_request.closed"
+      ],
+      "when": {
+        "event.repository.id": 1305424740,
+        "event.pull_request.merged": true,
+        "event.pull_request.base.ref": "main",
+        "event.pull_request.title": {
+          "matches": "^release: v[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "action": {
+        "use": "tag-release",
+        "inputs": {
+          "PR_NUMBER": "{{ event.pull_request.number }}"
+        }
+      }
+    }
+  },
+  "schedules": {
+    "pi-release-compatibility": {
+      "cron": "0 6 * * *",
+      "description": "Check newly published stable Pi packages and prepare compatibility releases.",
+      "action": {
+        "use": "check-pi-release"
+      }
+    }
+  }
+}

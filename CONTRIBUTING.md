@@ -36,12 +36,16 @@ Contribute with plain git: fork, branch, open a pull request. Do not rewrite his
 4. Add a line under `[Unreleased]` in `CHANGELOG.md`.
 5. Run `npm install`, `npm run check`, and `npm test`.
 
+## Pi compatibility
+
+Tessl reviews newly opened PRs. Its daily compatibility check reads stable Pi releases from npm, tests each pending version and records the results in the Pi release compatibility issue. A regression gets a release PR with a fix and tests.
+
 ## Releases
 
 1. `npm run version:set X.Y.Z` bumps every workspace and the root pins together.
 2. Move the `[Unreleased]` entries in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD`.
-3. Commit, tag `vX.Y.Z`, push the tag.
-4. Publish a GitHub release for the tag with the changelog section as its notes. `publish.yml` publishes lib first, then the extensions, then the umbrella.
+3. Open a PR titled `release: vX.Y.Z` with the version bump and notes. Merging it into `main` approves the release. Tessl tags the merged commit.
+4. The tag starts `publish.yml`, which publishes the lib, extensions and umbrella to npm, then creates the GitHub Release using that version’s changelog section. If publication fails, rerun the failed workflow jobs for the same tag.
 
 ## Style
 
